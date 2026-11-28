@@ -414,7 +414,6 @@
           "previous": "Zurück",
           "next": "Weiter",
           "page": "Seite {page} / {total}",
-          "footnote": "Daten aus <code>{getClients}</code>. Registrieren und Bearbeiten (einschließlich <code>{skipConsent}</code>) rufen <code>{create}</code> und <code>{update}</code> auf; andere Änderungen verwenden <code>{deleteClient}</code> und <code>{rotateSecret}</code>. Siehe die Dokumentation zum <docs>OAuth-Provider</docs>. Clients sind dem angemeldeten Benutzer zugeordnet (oder <code>{clientReference}</code>, falls konfiguriert). Selbst registrierte Clients haben keinen Eigentümer und werden alle aufgeführt; sie können deaktiviert oder gelöscht, aber nicht bearbeitet werden.",
           "duplicates": "×{count}",
           "duplicatesHint": "{count} identische selbst registrierte Clients",
           "showDuplicates": "Alle {count} anzeigen",
@@ -1479,7 +1478,7 @@
       },
       "webhooks": {
         "title": "Webhooks",
-        "description": "Signierte HTTPS-Benachrichtigungen, die deine Apps informieren, wenn sich Benutzer, Rollen oder Organisationsmitgliedschaften in {name} ändern.",
+        "description": "Signierte HTTPS-Benachrichtigungen, die Ihre Apps oder Ihr Sicherheitsmonitoring informieren, wenn sich Konten, Anmeldungen oder Organisationsmitgliedschaften in {name} ändern.",
         "deliveries": "Zustellprotokoll",
         "eventDescriptions": {
           "user_created": "Ein Konto wird erstellt (Registrierung, Admin, SSO, SCIM).",
@@ -1564,6 +1563,11 @@
             "title": "Diesen Endpunkt löschen?",
             "description": "{url} empfängt keine Ereignisse mehr, und sein Zustellprotokoll sowie ausstehende Wiederholungen werden gelöscht. Um ihn zu pausieren, deaktivieren Sie ihn stattdessen.",
             "deleted": "Endpunkt gelöscht"
+          },
+          "groups": {
+            "users": "Benutzer",
+            "security": "Sicherheit",
+            "organizations": "Organisationen"
           }
         },
         "redeliver": {
@@ -1624,7 +1628,6 @@
           "previous": "Zurück",
           "next": "Weiter",
           "pageOf": "Seite {page} / {pages}",
-          "poweredBy": "Basiert auf <code>listUsers</code>, <code>createUser</code>, <code>setRole</code>, <code>updateUser</code>, <code>setUserPassword</code> und verwandten Methoden des <link>Better-Auth-Admin-Plugins</link>. Sie müssen als Administrator angemeldet sein.",
           "import": "Benutzer importieren"
         },
         "status": {
@@ -2075,7 +2078,7 @@
       },
       "security": {
         "title": "Sicherheit",
-        "description": "Fehlgeschlagene Anmeldeversuche, die dahinterstehenden Konten und Adressen sowie gesperrte Konten.",
+        "description": "Wer sich wie anmelden kann, und fehlgeschlagene Anmeldungen und gesperrte Konten im Blick.",
         "tiles": {
           "failed24h": "Fehlgeschlagene Anmeldungen, 24 Stunden",
           "failed7d": "Fehlgeschlagene Anmeldungen, 7 Tage",
@@ -2110,8 +2113,6 @@
           "permanent": "dauerhaft"
         },
         "policy": {
-          "title": "Sitzungen und Passwörter",
-          "description": "Wie lange man in der Auth-App angemeldet bleibt und wie Passwörter gewählt werden. Apps behalten ihre eigenen Tokens und Refresh-Tokens.",
           "edit": "Bearbeiten",
           "on": "An",
           "off": "Aus",
@@ -2127,7 +2128,6 @@
           "minPasswordLengthHint": "Gilt für neue Passwörter (Registrierung, Zurücksetzen, Änderung). Bestehende Passwörter funktionieren weiter.",
           "passwordSignUp": "Registrierung mit Passwort",
           "passwordSignUpHint": "Aus: Konten können nicht mehr mit E-Mail und Passwort erstellt werden, nur mit einem Social-Anbieter oder dem SSO der Organisation. Admins können weiterhin Konten anlegen, und bestehende Passwörter funktionieren weiter.",
-          "dialogDescription": "Die Auth-App übernimmt sie innerhalb einer Minute.",
           "save": "Speichern",
           "cancel": "Abbrechen",
           "saved": "Richtlinie gespeichert. Die Auth-App übernimmt sie innerhalb einer Minute.",
@@ -2156,7 +2156,30 @@
           "inactiveDisable": "Konto deaktivieren",
           "inactiveDelete": "Konto löschen",
           "inactiveDisableAfter": "Nach {count, plural, one {# Tag} other {# Tagen}} deaktivieren",
-          "inactiveDeleteAfter": "Nach {count, plural, one {# Tag} other {# Tagen}} löschen"
+          "inactiveDeleteAfter": "Nach {count, plural, one {# Tag} other {# Tagen}} löschen",
+          "editGroup": "{group} bearbeiten",
+          "groups": {
+            "sessions": {
+              "title": "Sitzungen",
+              "description": "Wie lange man in der Auth-App angemeldet bleibt. Apps behalten ihre eigenen Tokens."
+            },
+            "passwords": {
+              "title": "Passwörter",
+              "description": "Wie Passwörter gewählt und erraten werden."
+            },
+            "twoFactor": {
+              "title": "Zwei-Faktor-Authentifizierung",
+              "description": "Ein zweiter Schritt für alle, die sich bei einer App anmelden."
+            },
+            "emails": {
+              "title": "Sicherheits-E-Mails",
+              "description": "Was Personen über Anmeldungen und Änderungen an ihrem Konto erfahren."
+            },
+            "inactive": {
+              "title": "Inaktive Konten",
+              "description": "Was mit Konten geschieht, die niemand nutzt."
+            }
+          }
         },
         "emailDomains": {
           "title": "E-Mail-Domains",
@@ -2222,6 +2245,10 @@
             "noCountries": "Geben Sie mindestens ein Land an.",
             "save": "Die Länder konnten nicht gespeichert werden."
           }
+        },
+        "tabs": {
+          "settings": "Einstellungen",
+          "monitoring": "Überwachung"
         }
       },
       "signingKeys": {
@@ -2493,7 +2520,8 @@
         "pageOf": "Seite {page} / {pages}",
         "showing": "{from}–{to} von {total}"
       },
-      "passwordCompromised": "Dieses Passwort ist in einem Datenleck aufgetaucht. Wähle ein anderes."
+      "passwordCompromised": "Dieses Passwort ist in einem Datenleck aufgetaucht. Wähle ein anderes.",
+      "docs": "Dokumentation"
     },
     "urlCheck": {
       "tooLong": "Die URL ist zu lang.",
@@ -2731,7 +2759,9 @@
       "expires": "Läuft ab",
       "none": "Keine",
       "startedAt": "Gestartet: {date}",
-      "expiresAt": "Läuft ab: {date}"
+      "expiresAt": "Läuft ab: {date}",
+      "openPasswordForm": "Passwort ändern",
+      "closePasswordForm": "Abbrechen"
     },
     "apps": {
       "title": "Verbundene Anwendungen",
@@ -2944,6 +2974,24 @@
         "password_breached": "Passwort in einem Datenleck gefunden",
         "sign_in_locked": "Passwort-Anmeldung nach falschen Passwörtern pausiert"
       }
+    },
+    "checklist": {
+      "title": "Sicherheits-Checkliste",
+      "description": "Ein paar Schritte, die Ihr Konto schwerer angreifbar machen.",
+      "allDone": "Ihr Konto ist gut geschützt.",
+      "emailVerified": "E-Mail-Adresse bestätigt",
+      "emailUnverified": "Bestätigen Sie Ihre E-Mail-Adresse",
+      "twoFactorOn": "Zwei-Faktor-Authentifizierung ist aktiv",
+      "twoFactorOff": "Zwei-Faktor-Authentifizierung aktivieren",
+      "passkeys": "{count, plural, one {# Passkey eingerichtet} other {# Passkeys eingerichtet}}",
+      "noPasskey": "Fügen Sie einen Passkey hinzu, um sich ohne Passwort anzumelden",
+      "thisDeviceOnly": "Nur auf diesem Gerät angemeldet",
+      "otherSessions": "{count, plural, one {Auf # weiteren Gerät angemeldet} other {Auf # weiteren Geräten angemeldet}}",
+      "verify": "Bestätigen",
+      "turnOn": "Aktivieren",
+      "addPasskey": "Passkey hinzufügen",
+      "review": "Prüfen",
+      "manage": "Verwalten"
     }
   },
   "acceptInvitation": {
