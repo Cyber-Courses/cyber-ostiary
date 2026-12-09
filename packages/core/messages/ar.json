@@ -564,7 +564,8 @@
             "organization_role": "الدور في المؤسسة النشطة",
             "organization_permissions": "الصلاحيات في المؤسسة النشطة",
             "organization_teams": "الفرق في المؤسسة النشطة",
-            "organizations": "عضويات المؤسسات"
+            "organizations": "عضويات المؤسسات",
+            "organization_ids": "معرّفات المؤسسات التي ينتمي إليها المستخدم"
           }
         },
         "actions": {
@@ -2017,6 +2018,7 @@
             "delete": "حذف مؤسسة",
             "invite": "دعوة عضو",
             "cancel_invitation": "إلغاء دعوة",
+            "add_member": "أضاف عضوًا",
             "update_member_role": "تغيير دور عضو",
             "remove_member": "إزالة عضو",
             "create_role": "تم إنشاء دور مؤسسة",
@@ -2341,6 +2343,8 @@
           "cancelInvitation": "إلغاء الدعوة",
           "invitationCancelled": "تم إلغاء الدعوة",
           "invitationSent": "تم إرسال الدعوة",
+          "addExistingUser": "إضافة مستخدم حالي",
+          "memberAdded": "تمت إضافة العضو.",
           "inviteByEmail": "الدعوة عبر البريد الإلكتروني",
           "sendInvitation": "إرسال الدعوة"
         },
@@ -2414,6 +2418,8 @@
           "publicMembers": "ينتمي كل حساب إلى مساحة العمل العامة.",
           "invalidEmail": "أدخل عنوان بريد إلكتروني صالحًا.",
           "noInvitations": "لا تقبل هذه المؤسسة الدعوات.",
+          "userNotFound": "لم يُعثر على المستخدم.",
+          "membershipLimitReached": "بلغت المؤسسة الحد الأقصى لعدد الأعضاء.",
           "alreadyMember": "هذا الشخص عضو بالفعل.",
           "invitationNotFound": "لم يتم العثور على الدعوة.",
           "requestFailed": "فشل الطلب.",
